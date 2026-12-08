@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Knowledge Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="mark">✦</div><div><h1>My Knowledge Hub</h1><p>Tu biblioteca de ideas</p></div></div>
+    <button id="openDashboard" class="icon-btn" title="Abrir biblioteca">↗</button>
+  </header>
+  <button id="dueBanner" class="banner" hidden><span id="dueBannerText"></span><span>Ver</span></button>
+  <main>
+    <section id="savePanel" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">CAPTURAR</span><h2>Guardar contenido</h2></div><span class="spark">✧</span></div>
+      <label>Título<input id="title" placeholder="¿Qué encontraste?"></label>
+      <label>Notas personales<textarea id="notes" rows="3" placeholder="Resumen, idea clave o por qué querés guardarlo..."></textarea></label>
+      <div class="two">
+        <label>Tema<select id="category"></select></label>
+        <label>Prioridad<select id="priority"></select></label>
+      </div>
+      <div class="two">
+        <label>Estado<select id="status"></select></label>
+        <label>Etiquetas<input id="tags" placeholder="ej. tutorial, DAX"></label>
+      </div>
+      <label>Enlace<input id="url" placeholder="https://..."></label>
+      <button id="save" class="primary">Guardar en mi biblioteca</button>
+      <button id="cancelEdit" class="secondary wide-btn" hidden>Cancelar edición</button>
+      <p id="message" class="message"></p>
+    </section>
+    <section class="library">
+      <div class="section-heading"><div><span class="eyebrow">TU COLECCIÓN</span><h2>Guardados</h2></div><span id="count" class="count">0</span></div>
+      <input id="search" class="search" placeholder="⌕  Buscar por título, nota, etiqueta o sitio...">
+      <div class="filters">
+        <select id="filterCategory"><option value="">Todos los temas</option></select>
+        <select id="filterPriority"><option value="">Prioridad</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+        <select id="filterStatus"><option value="">Estado</option><option>Pendiente</option><option>En revisión</option><option>Leído</option></select>
+      </div>
+      <div id="items" class="items"></div>
+      <div class="exports"><button id="exportCsv" class="secondary">Exportar CSV</button><button id="exportJson" class="secondary">Respaldo JSON</button></div>
+    </section>
+  </main>
+  <footer>Guardado localmente en este navegador · <span>Hecho para organizar tus ideas 💜</span></footer>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

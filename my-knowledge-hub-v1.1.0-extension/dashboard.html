@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Knowledge Hub — Mi biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard">
+  <header class="top">
+    <div class="brand"><div class="mark">✦</div><div><h1>My Knowledge Hub</h1><p>Tu biblioteca personal de ideas y recursos</p></div></div>
+    <span class="top-note">TU ESPACIO DE CONOCIMIENTO 💜</span>
+  </header>
+  <main>
+    <section id="savePanel" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">CAPTURAR</span><h2>Guardar contenido</h2></div><span class="spark">✧</span></div>
+      <div class="save-grid">
+        <label>Título<input id="title" placeholder="¿Qué encontraste?"></label>
+        <label>Enlace<input id="url" placeholder="https://..."></label>
+        <label class="wide">Notas personales<textarea id="notes" rows="4" placeholder="Resumen, idea clave o por qué querés guardarlo..."></textarea></label>
+        <label>Tema<select id="category"></select></label>
+        <label>Prioridad<select id="priority"></select></label>
+        <label>Estado<select id="status"></select></label>
+        <label>Etiquetas<input id="tags" placeholder="ej. tutorial, DAX"></label>
+      </div>
+      <button id="save" class="primary">Guardar en mi biblioteca</button>
+      <button id="cancelEdit" class="secondary wide-btn" hidden>Cancelar edición</button>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="library">
+      <nav class="tabs">
+        <button class="tab" data-tab="hoy">Hoy <span id="dueCount" class="count">0</span></button>
+        <button class="tab" data-tab="biblioteca">Biblioteca <span id="count" class="count">0</span></button>
+        <button class="tab" data-tab="analisis">Análisis</button>
+      </nav>
+
+      <div id="pane-hoy" class="pane">
+        <div class="section-heading"><div><h2>Lo que hoy te toca leer</h2></div></div>
+        <div id="queue" class="items"></div>
+        <details class="settings">
+          <summary>Recordatorios</summary>
+          <label>Hora del aviso diario<select id="reminderHour"></select></label>
+          <label class="check"><input type="checkbox" id="notifications"> Mostrar una notificación con lo pendiente del día</label>
+          <p id="settingsMessage" class="message"></p>
+        </details>
+      </div>
+
+      <div id="pane-biblioteca" class="pane" hidden>
+        <input id="search" class="search" placeholder="⌕  Buscar por título, nota, etiqueta o sitio...">
+        <div class="filters">
+          <select id="filterCategory"><option value="">Todos los temas</option></select>
+          <select id="filterPriority"><option value="">Todas las prioridades</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+          <select id="filterStatus"><option value="">Todos los estados</option><option>Pendiente</option><option>En revisión</option><option>Leído</option></select>
+        </div>
+        <div id="items" class="items"></div>
+        <div class="exports"><button id="exportCsv" class="secondary">Exportar CSV para Power BI</button><button id="exportJson" class="secondary">Descargar respaldo JSON</button></div>
+      </div>
+
+      <div id="pane-analisis" class="pane" hidden>
+        <div class="kpis">
+          <div class="kpi"><b id="kpiTotal">0</b><span>guardados</span></div>
+          <div class="kpi"><b id="kpiPending">0</b><span>por leer</span></div>
+          <div class="kpi"><b id="kpiRead">0%</b><span>leídos</span></div>
+          <div class="kpi"><b id="kpiDue">0</b><span>para hoy</span></div>
+        </div>
+        <div id="chartsEmpty" class="empty" hidden>Todavía no hay datos para graficar.<br>Guardá algunos contenidos y volvé a esta pestaña ✨</div>
+        <div id="chartsGrid" class="charts">
+          <div class="chart-card wide"><h3>Guardados y leídos por semana</h3><div class="chart-box"><canvas id="chartWeek"></canvas></div></div>
+          <div class="chart-card"><h3>Guardados por tema</h3><div class="chart-box"><canvas id="chartCategory"></canvas></div></div>
+          <div class="chart-card"><h3>Estado de tu lista</h3><div class="chart-box"><canvas id="chartStatus"></canvas></div></div>
+          <div class="chart-card wide"><h3>Etiquetas más usadas</h3><div class="chart-box"><canvas id="chartTags"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Guardado localmente en este navegador · <span>Hecho para organizar tus ideas 💜</span></footer>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="core.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

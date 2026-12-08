@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Knowledge Hub — Mi biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard">
+  <header class="top">
+    <div class="brand"><div class="mark">✦</div><div><h1>My Knowledge Hub</h1><p>Tu biblioteca personal de ideas y recursos</p></div></div>
+    <span class="top-note">TU ESPACIO DE CONOCIMIENTO 💜</span>
+  </header>
+  <main>
+    <section id="savePanel" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">CAPTURAR</span><h2>Guardar contenido</h2></div><span class="spark">✧</span></div>
+      <div class="save-grid">
+        <label>Título<input id="title" placeholder="¿Qué encontraste?"></label>
+        <label>Enlace<input id="url" placeholder="https://..."></label>
+        <label class="wide">Texto o resumen<textarea id="content" rows="3" placeholder="Pegá o seleccioná el fragmento que te interesa..."></textarea></label>
+        <label>Tema<select id="category">
+          <option>Data Analytics</option><option>SQL</option><option>Power BI</option><option>Python</option><option>Inteligencia Artificial</option><option>Machine Learning</option><option>Búsqueda laboral</option><option>Cursos y capacitaciones</option><option>LinkedIn y networking</option><option>Ideas y proyectos</option><option>Otros</option>
+        </select></label>
+        <label>Prioridad<select id="priority"><option>Alta</option><option selected>Media</option><option>Baja</option></select></label>
+        <label>Estado<select id="status"><option>Pendiente</option><option>En revisión</option><option>Leído</option></select></label>
+        <label>Etiquetas<input id="tags" placeholder="ej. tutorial, DAX"></label>
+        <label class="wide">Notas personales<textarea id="notes" rows="2" placeholder="¿Por qué querés guardarlo?"></textarea></label>
+      </div>
+      <button id="save" class="primary">Guardar en mi biblioteca</button>
+      <p id="message" class="message"></p>
+    </section>
+    <section class="library">
+      <div class="section-heading"><div><span class="eyebrow">TU COLECCIÓN</span><h2>Todos tus guardados</h2></div><span id="count" class="count">0</span></div>
+      <input id="search" class="search" placeholder="⌕  Buscar por título, texto, nota o etiqueta...">
+      <div class="filters">
+        <select id="filterCategory"><option value="">Todos los temas</option></select>
+        <select id="filterPriority"><option value="">Todas las prioridades</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+        <select id="filterStatus"><option value="">Todos los estados</option><option>Pendiente</option><option>En revisión</option><option>Leído</option></select>
+      </div>
+      <div id="items" class="items"></div>
+      <div class="exports"><button id="exportCsv" class="secondary">Exportar CSV para Excel</button><button id="exportJson" class="secondary">Descargar respaldo JSON</button></div>
+    </section>
+  </main>
+  <footer>Guardado localmente en este navegador · <span>Hecho para organizar tus ideas 💜</span></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
