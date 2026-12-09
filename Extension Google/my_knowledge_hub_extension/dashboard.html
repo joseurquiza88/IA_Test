@@ -3,46 +3,179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Knowledge Hub — Mi biblioteca</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>My Knowledge Hub — Dashboard</title>
   <link rel="stylesheet" href="dashboard.css">
 </head>
-<body class="dashboard">
-  <header class="top">
-    <div class="brand"><div class="mark">✦</div><div><h1>My Knowledge Hub</h1><p>Tu biblioteca personal de ideas y recursos</p></div></div>
-    <span class="top-note">TU ESPACIO DE CONOCIMIENTO 💜</span>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h1>My Knowledge Hub</h1>
+        <p>Tu espacio de conocimiento</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="refreshBtn" class="btn btn-light">↻ Actualizar</button>
+      <button id="libraryBtn" class="btn btn-light">Mi biblioteca ↗</button>
+    </div>
   </header>
-  <main>
-    <section id="savePanel" class="panel">
-      <div class="section-heading"><div><span class="eyebrow">CAPTURAR</span><h2>Guardar contenido</h2></div><span class="spark">✧</span></div>
-      <div class="save-grid">
-        <label>Título<input id="title" placeholder="¿Qué encontraste?"></label>
-        <label>Enlace<input id="url" placeholder="https://..."></label>
-        <label class="wide">Texto o resumen<textarea id="content" rows="3" placeholder="Pegá o seleccioná el fragmento que te interesa..."></textarea></label>
-        <label>Tema<select id="category">
-          <option>Data Analytics</option><option>SQL</option><option>Power BI</option><option>Python</option><option>Inteligencia Artificial</option><option>Machine Learning</option><option>Búsqueda laboral</option><option>Cursos y capacitaciones</option><option>LinkedIn y networking</option><option>Ideas y proyectos</option><option>Otros</option>
-        </select></label>
-        <label>Prioridad<select id="priority"><option>Alta</option><option selected>Media</option><option>Baja</option></select></label>
-        <label>Estado<select id="status"><option>Pendiente</option><option>En revisión</option><option>Leído</option></select></label>
-        <label>Etiquetas<input id="tags" placeholder="ej. tutorial, DAX"></label>
-        <label class="wide">Notas personales<textarea id="notes" rows="2" placeholder="¿Por qué querés guardarlo?"></textarea></label>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <div>
+        <span class="eyebrow">ANÁLISIS DE TU BIBLIOTECA</span>
+        <h2>Dashboard de conocimiento</h2>
+        <p>Conocé cómo organizás, guardás y consultás la información.</p>
       </div>
-      <button id="save" class="primary">Guardar en mi biblioteca</button>
-      <p id="message" class="message"></p>
-    </section>
-    <section class="library">
-      <div class="section-heading"><div><span class="eyebrow">TU COLECCIÓN</span><h2>Todos tus guardados</h2></div><span id="count" class="count">0</span></div>
-      <input id="search" class="search" placeholder="⌕  Buscar por título, texto, nota o etiqueta...">
+
       <div class="filters">
-        <select id="filterCategory"><option value="">Todos los temas</option></select>
-        <select id="filterPriority"><option value="">Todas las prioridades</option><option>Alta</option><option>Media</option><option>Baja</option></select>
-        <select id="filterStatus"><option value="">Todos los estados</option><option>Pendiente</option><option>En revisión</option><option>Leído</option></select>
+        <label>
+          Período
+          <select id="periodFilter">
+            <option value="all">Todo el tiempo</option>
+            <option value="30">Últimos 30 días</option>
+            <option value="90">Últimos 90 días</option>
+            <option value="365">Último año</option>
+          </select>
+        </label>
+
+        <label>
+          Categoría
+          <select id="categoryFilter">
+            <option value="all">Todas las categorías</option>
+          </select>
+        </label>
       </div>
-      <div id="items" class="items"></div>
-      <div class="exports"><button id="exportCsv" class="secondary">Exportar CSV para Excel</button><button id="exportJson" class="secondary">Descargar respaldo JSON</button></div>
     </section>
+
+    <section class="metrics-grid">
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Total de recursos</span>
+          <span class="metric-icon">▤</span>
+        </div>
+        <strong id="totalMetric">0</strong>
+        <small>Recursos en tu biblioteca</small>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Pendientes</span>
+          <span class="metric-icon">◷</span>
+        </div>
+        <strong id="pendingMetric">0</strong>
+        <small>Esperando ser revisados</small>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>En revisión</span>
+          <span class="metric-icon">⌕</span>
+        </div>
+        <strong id="reviewMetric">0</strong>
+        <small>Recursos en proceso</small>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Leídos</span>
+          <span class="metric-icon">✓</span>
+        </div>
+        <strong id="readMetric">0</strong>
+        <small>Recursos revisados</small>
+      </article>
+
+    </section>
+
+    <section class="charts-grid">
+
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">DISTRIBUCIÓN</span>
+            <h3>Recursos por categoría</h3>
+          </div>
+        </div>
+        <div class="chart-container category-chart">
+          <canvas id="categoryChart"></canvas>
+        </div>
+        <p class="chart-note">Cantidad de recursos guardados en cada tema.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">ACTIVIDAD</span>
+            <h3>Evolución de recursos guardados</h3>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="evolutionChart"></canvas>
+        </div>
+        <p class="chart-note">Cantidad de recursos incorporados por mes.</p>
+      </article>
+
+    </section>
+
+    <section class="details-grid">
+
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">ORGANIZACIÓN</span>
+            <h3>Recursos por estado</h3>
+          </div>
+        </div>
+        <div id="statusBreakdown" class="breakdown"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">PRIORIZACIÓN</span>
+            <h3>Recursos por prioridad</h3>
+          </div>
+        </div>
+        <div id="priorityBreakdown" class="breakdown"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">SEGUIMIENTO</span>
+            <h3>Antigüedad de pendientes</h3>
+          </div>
+        </div>
+        <div id="agingBreakdown" class="breakdown"></div>
+        <p class="chart-note">Tiempo transcurrido desde que guardaste cada recurso pendiente.</p>
+      </article>
+
+    </section>
+
+    <section class="card summary-card">
+      <div>
+        <span class="eyebrow">TU ACTIVIDAD</span>
+        <h3>Resumen de tu biblioteca</h3>
+        <p id="summaryText">Cargando información...</p>
+      </div>
+      <div class="summary-icon">✧</div>
+    </section>
+
+    <p id="lastUpdated" class="last-updated"></p>
+
   </main>
-  <footer>Guardado localmente en este navegador · <span>Hecho para organizar tus ideas 💜</span></footer>
-  <script src="popup.js"></script>
+
+  <footer>
+    My Knowledge Hub · Tu información, organizada en un solo lugar 💜
+  </footer>
+
+  <script src="dashboard.js"></script>
+
 </body>
 </html>

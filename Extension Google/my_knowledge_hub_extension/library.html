@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Knowledge Hub - Biblioteca</title>
+  <link rel="stylesheet" href="library.css">
+</head>
+
+<body class="library-page">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark">✦</div>
+      <div>
+        <h1>My Knowledge Hub</h1>
+        <p>Tu biblioteca de ideas</p>
+      </div>
+    </div>
+
+    <button id="backDashboard" class="icon-btn">
+      Volver al dashboard
+    </button>
+  </header>
+
+  <main>
+    <section class="library">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">TU COLECCIÓN</span>
+          <h2>Mi biblioteca</h2>
+        </div>
+        <span id="count" class="count">0</span>
+      </div>
+
+      <input
+        id="search"
+        class="search"
+        placeholder="⌕ Buscar por título, contenido o etiqueta..."
+      >
+
+      <div class="filters">
+        <select id="filterCategory">
+          <option value="">Todos los temas</option>
+        </select>
+
+        <select id="filterPriority">
+          <option value="">Todas las prioridades</option>
+          <option>Alta</option>
+          <option>Media</option>
+          <option>Baja</option>
+        </select>
+
+        <select id="filterStatus">
+          <option value="">Todos los estados</option>
+          <option>Pendiente</option>
+          <option>En revisión</option>
+          <option>Leído</option>
+        </select>
+      </div>
+
+      <div id="items" class="items"></div>
+
+      <div class="exports">
+        <button id="exportCsv" class="secondary">Exportar CSV</button>
+        <button id="exportJson" class="secondary">Respaldo JSON</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Guardado localmente en este navegador ·
+    <span>Hecho para organizar tus ideas 💜</span>
+  </footer>
+
+  <script src="library.js"></script>
+</body>
+</html>
