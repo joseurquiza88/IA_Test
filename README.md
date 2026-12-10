@@ -25,6 +25,8 @@ Desarrollé una extensión de Chrome que permite guardar enlaces y fragmentos de
 <p align="center">
   <img src="https://raw.githubusercontent.com/joseurquiza88/IA_Test/473a8ccb89d737423576d7a48c59d4380d25424a/Extension%20Google/img/Extension.gif" alt="Extensión Google" width="400">
 </p>
+
+
 ### 3. Extensión de notas
 
 Esta herramienta surgió de una necesidad más cotidiana: contar con un espacio rápido y accesible para tomar notas durante workshops, capacitaciones y charlas a las que asisto, sin tener que abrir otras aplicaciones o interrumpir lo que estoy haciendo.
