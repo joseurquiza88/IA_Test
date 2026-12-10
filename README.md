@@ -16,12 +16,15 @@ Desarrollé una herramienta para registrar y gestionar postulaciones, visualizar
 **[Ver proyecto →](./Dashboard HTML_Claude_Postulaciones/dashboard_postulaciones.html)**
 
 ### 2. My Knowledge Hub
-**[Ver proyecto →](./Extension%20Google)**
+
 Este proyecto surgió de la necesidad de guardar y organizar toda la información interesante que encuentro mientras navego por internet: charlas, cursos, publicaciones de LinkedIn, artículos, recursos técnicos y hasta tareas que quiero retomar más adelante.
 
 Desarrollé una extensión de Chrome que permite guardar enlaces y fragmentos de texto, clasificarlos por categorías, agregar etiquetas y notas, y gestionar los recursos desde un espacio centralizado. La idea es evitar que todo ese contenido quede disperso entre pestañas, favoritos y archivos.
 
-
+**[Ver proyecto →](./Extension%20Google)**
+<p align="center">
+  <img src="https://raw.githubusercontent.com/joseurquiza88/IA_Test/473a8ccb89d737423576d7a48c59d4380d25424a/Extension%20Google/img/Extension.gif" alt="Extensión Google" width="400">
+</p>
 ### 3. Extensión de notas
 
 Esta herramienta surgió de una necesidad más cotidiana: contar con un espacio rápido y accesible para tomar notas durante workshops, capacitaciones y charlas a las que asisto, sin tener que abrir otras aplicaciones o interrumpir lo que estoy haciendo.
@@ -29,6 +32,11 @@ Esta herramienta surgió de una necesidad más cotidiana: contar con un espacio 
 Desarrollé una extensión de Chrome que permite acceder a un espacio de notas directamente desde el navegador, facilitando la captura y organización de ideas e información durante estas actividades.
 
 **[Ver proyecto →](./Extension_Notas)**
+
+
+
+
+
 ## Enfoque de trabajo
 
 La inteligencia artificial se incorpora como herramienta de apoyo en distintas etapas del desarrollo:
