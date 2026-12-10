@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk Notes</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>Talk Notes</h1>
+    <div class="header-actions">
+      <button id="btn-tab" class="ghost" title="Abrir en pestaña completa">⤢</button>
+      <button id="btn-settings" class="ghost" title="Ajustes">⚙</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <select id="session-select"></select>
+      <button id="btn-new" class="primary">+ Nueva charla</button>
+    </div>
+    <div id="session-meta" class="meta hidden">
+      <input id="meta-title" placeholder="Título de la charla">
+      <input id="meta-speaker" placeholder="Quién la da / evento">
+      <button id="btn-delete-session" class="danger small">Eliminar charla</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="tags" id="tag-picker">
+      <button data-tag="idea" class="chip active">💡 Idea</button>
+      <button data-tag="cita" class="chip">❝ Cita</button>
+      <button data-tag="dato" class="chip">📊 Dato</button>
+      <button data-tag="pregunta" class="chip">❓ Pregunta</button>
+      <button data-tag="accion" class="chip">✅ Acción</button>
+    </div>
+    <textarea id="note-input" rows="3" placeholder="Escribí una nota y apretá Enter (Shift+Enter = salto de línea)"></textarea>
+    <div class="row space">
+      <span class="hint">Se guarda solo, con la hora de cada nota.</span>
+      <button id="btn-add" class="primary">Agregar</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row space">
+      <h2>Notas <span id="note-count" class="badge">0</span></h2>
+      <button id="btn-export" class="ghost small">Exportar .md</button>
+    </div>
+    <ul id="notes"></ul>
+    <p id="empty" class="hint hidden">Todavía no hay notas en esta charla.</p>
+  </section>
+
+  <section class="card">
+    <h2>Generar con IA</h2>
+    <div class="grid">
+      <label>Formato
+        <select id="gen-format">
+          <option value="post">Post de LinkedIn</option>
+          <option value="summary">Resumen</option>
+          <option value="both">Resumen + post</option>
+        </select>
+      </label>
+      <label>Tono
+        <select id="gen-tone">
+          <option>Profesional y cercano</option>
+          <option>Reflexivo</option>
+          <option>Directo y práctico</option>
+          <option>Inspirador</option>
+        </select>
+      </label>
+    </div>
+    <label>Ángulo (opcional)
+      <input id="gen-angle" placeholder="Ej: qué aprendí sobre entender el negocio detrás de los datos">
+    </label>
+    <div class="row">
+      <button id="btn-copy-prompt" class="primary">Copiar prompt</button>
+      <button id="btn-generate" class="secondary">Generar con API</button>
+    </div>
+    <p class="hint">«Copiar prompt» es gratis: pegalo en Claude. «Generar con API» necesita tu API key en ⚙.</p>
+    <textarea id="output" rows="10" placeholder="Acá aparece el resultado…"></textarea>
+    <div class="row">
+      <button id="btn-copy-output" class="ghost">Copiar resultado</button>
+    </div>
+  </section>
+
+  <dialog id="settings">
+    <h2>Ajustes</h2>
+    <label>Anthropic API key
+      <input id="set-key" type="password" placeholder="sk-ant-...">
+    </label>
+    <label>Modelo
+      <input id="set-model" placeholder="claude-sonnet-5-5">
+    </label>
+    <p class="hint">La key queda guardada solo en este navegador (chrome.storage.local).</p>
+    <div class="row space">
+      <button id="set-cancel" class="ghost">Cancelar</button>
+      <button id="set-save" class="primary">Guardar</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="panel.js"></script>
+</body>
+</html>
